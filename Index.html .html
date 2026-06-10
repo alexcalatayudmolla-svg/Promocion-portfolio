@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tatuajes de Portfolio — Alex Calatayud</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f0ede8;
+      --grey-dim: #3a3a3a;
+      --grey-mid: #7a7a7a;
+      --grey-light: #b0aca5;
+      --accent: #c8b89a;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 3rem 1.75rem 3.5rem;
+      background: var(--black);
+    }
+
+    .hero h1 {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 10vw, 4rem);
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin-bottom: 1.1rem;
+      color: var(--white);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--grey-light);
+      margin-bottom: 0;
+    }
+
+    /* ── PLAZAS RESERVA (al final) ── */
+    .plazas-reserva {
+      padding: 4rem 1.75rem 2rem;
+      text-align: center;
+    }
+
+    .plazas-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .plazas-title {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .plazas-sub {
+      font-size: 0.82rem;
+      color: var(--grey-mid);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .plaza-card {
+      width: 56px;
+      height: 80px;
+      perspective: 600px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .plaza-card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid var(--grey-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-front {
+      background: #111;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-front-num {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .card-front-label {
+      font-size: 0.5rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-dim);
+    }
+
+    .card-back {
+      background: var(--accent);
+      transform: rotateY(180deg);
+    }
+
+    .card-back svg {
+      width: 22px;
+      height: 22px;
+      color: var(--black);
+    }
+
+    /* float animation */
+    @media (prefers-reduced-motion: no-preference) {
+      .plaza-card:nth-child(1) .card-inner { animation: float 3.2s ease-in-out infinite; }
+      .plaza-card:nth-child(2) .card-inner { animation: float 3.2s ease-in-out 0.3s infinite; }
+      .plaza-card:nth-child(3) .card-inner { animation: float 3.2s ease-in-out 0.6s infinite; }
+      .plaza-card:nth-child(4) .card-inner { animation: float 3.2s ease-in-out 0.9s infinite; }
+      .plaza-card:nth-child(5) .card-inner { animation: float 3.2s ease-in-out 1.2s infinite; }
+
+      .plaza-card.flipped .card-inner {
+        animation: none !important;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .plazas-hint {
+      font-size: 0.72rem;
+      color: var(--grey-dim);
+      letter-spacing: 0.08em;
+      margin-top: 0.75rem;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 4rem 1.75rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .no-divider { display: none; }
+
+    h2 {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: var(--grey-light);
+      margin-bottom: 1rem;
+    }
+
+    p strong { color: var(--white); font-weight: 500; }
+
+    /* ── TEMATICAS ── */
+    .tematicas {
+      background: #0f0f0f;
+      padding: 4rem 1.75rem;
+    }
+
+    .tematicas-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .temas-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      margin-top: 2rem;
+      border: 1px solid var(--grey-dim);
+    }
+
+    .tema {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--grey-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .tema:last-child { border-bottom: none; }
+
+    .tema-num {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      padding-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .tema-title {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 0.35rem;
+    }
+
+    .tema-desc {
+      font-size: 0.85rem;
+      color: var(--grey-mid);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* ── PROCESO ── */
+    .proceso-list {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .proceso-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .proceso-icon {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .proceso-text {
+      font-size: 0.9rem;
+      color: var(--grey-light);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .proceso-text strong { color: var(--white); font-weight: 500; }
+
+    /* ── PRECIO ── */
+    .precio-block {
+      background: #0f0f0f;
+      padding: 4rem 1.75rem;
+    }
+
+    .precio-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .precio-card {
+      border: 1px solid var(--grey-dim);
+      padding: 2rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .precio-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .precio-item { display: flex; flex-direction: column; gap: 0.3rem; }
+
+    .precio-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+    }
+
+    .precio-value {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 9vw, 3rem);
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .precio-value.secondary {
+      font-size: clamp(1.2rem, 5vw, 1.6rem);
+      color: var(--accent);
+    }
+
+    .precio-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--grey-dim);
+      margin: 1.5rem 0;
+    }
+
+    .precio-financiacion {
+      font-size: 0.85rem;
+      color: var(--grey-light);
+      margin: 0;
+    }
+
+    .precio-financiacion strong { color: var(--accent); font-weight: 500; }
+
+    /* ── CONDICIONES ── */
+    .condiciones {
+      border-top: 1px solid var(--grey-dim);
+      margin-top: 2rem;
+      padding-top: 2rem;
+    }
+
+    .condiciones-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-bottom: 1rem;
+    }
+
+    .condiciones-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .condiciones-list li {
+      font-size: 0.8rem;
+      color: var(--grey-mid);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .condiciones-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--grey-dim);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 4rem 1.75rem 5rem;
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-pre {
+      font-size: 0.8rem;
+      color: var(--grey-mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .cta-title {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.85rem;
+      color: var(--white);
+    }
+
+    .cta-sub {
+      font-size: 0.9rem;
+      color: var(--grey-mid);
+      margin-bottom: 2.25rem;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-whatsapp:hover { opacity: 0.85; }
+
+    .btn-whatsapp svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--grey-dim);
+      padding: 1.5rem 1.75rem;
+      text-align: center;
+    }
+
+    footer p { font-size: 0.7rem; color: var(--grey-dim); margin: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero h1, .hero-sub {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: fadeUp 0.7s ease forwards;
+      }
+      .hero h1   { animation-delay: 0.1s; }
+      .hero-sub  { animation-delay: 0.24s; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Cinco plazas<br>de portfolio<br><em>a precio especial.</em></h1>
+    <p class="hero-sub">Sigue leyendo y reserva la tuya.</p>
+  </div>
+
+  <!-- POR QUÉ -->
+  <section>
+    <div class="divider"></div>
+    <h2>Por qué estoy haciendo esto</h2>
+    <p>Llevo más de diez años tatuando y varios más pintando. Durante mucho tiempo traté ambas disciplinas como mundos separados. Ahora quiero que converjan.</p>
+    <p>En estas cinco piezas busco poder expresarme libremente con todo lo que he aprendido durante estos años tatuando, y documentar el proceso completo, desde la creación del diseño hasta el resultado final.</p>
+    <p><strong>No son encargos al uso.</strong> Son los trabajos que yo quiero hacer, con el tiempo y el criterio que merecen. Mi objetivo es que sean las mejores piezas de mi archivo hasta la fecha.</p>
+  </section>
+
+  <!-- TEMÁTICAS -->
+  <div class="tematicas">
+    <div class="tematicas-inner">
+      <h2>Tres temáticas, una elección</h2>
+      <p>Tú eliges la dirección y yo me encargo del diseño. Entre los dos construiremos un tatuaje con la fuerza que se merece.</p>
+      <div class="temas-grid">
+        <div class="tema">
+          <span class="tema-num">01</span>
+          <div>
+            <p class="tema-title">Escultura clásica</p>
+            <p class="tema-desc">Bustos, cuerpos completos, composiciones con ornamentación clásica, figuras entrelazadas o fragmentos de escultura. Todo cabe dentro de esta temática.</p>
+          </div>
+        </div>
+        <div class="tema">
+          <span class="tema-num">02</span>
+          <div>
+            <p class="tema-title">Retrato femenino</p>
+            <p class="tema-desc">No es solo un retrato femenino, es una caracterización. Una diosa de la caza, una diosa de la muerte, una hechicera. El fondo y los elementos que la rodean son los que cuentan quién es.</p>
+          </div>
+        </div>
+        <div class="tema">
+          <span class="tema-num">03</span>
+          <div>
+            <p class="tema-title">Cine</p>
+            <p class="tema-desc">Dime qué personajes te gustan y vemos cómo representarlos en una composición que quede bien en tu cuerpo. Sin más límite que encontrar la escena adecuada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESO -->
+  <section>
+    <div class="divider"></div>
+    <h2>Cómo trabajaremos</h2>
+    <p>El proceso dura entre tres y cuatro sesiones consecutivas. No es solo un tatuaje, es un proyecto completo con principio, desarrollo y cierre.</p>
+    <div class="proceso-list">
+      <div class="proceso-item">
+        <div class="proceso-icon"></div>
+        <p class="proceso-text"><strong>Diseño exclusivo.</strong> Creo la pieza desde cero para ti, con libertad creativa. No se repite ni se vende a nadie más.</p>
+      </div>
+      <div class="proceso-item">
+        <div class="proceso-icon"></div>
+        <p class="proceso-text"><strong>Sesiones consecutivas.</strong> Necesito que los días estén seguidos para poder documentar el proceso completo y garantizar coherencia técnica en cada fase.</p>
+      </div>
+      <div class="proceso-item">
+        <div class="proceso-icon"></div>
+        <p class="proceso-text"><strong>Sesión fotográfica y de vídeo profesional.</strong> Una vez concluido el proyecto, te lo paso para que tengas un recuerdo a la altura de lo que hemos construido juntos.</p>
+      </div>
+      <div class="proceso-item">
+        <div class="proceso-icon"></div>
+        <p class="proceso-text"><strong>Seguimiento de curación.</strong> Te facilito los productos y el protocolo. Una pieza así merece que se cure bien.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIO -->
+  <div class="precio-block">
+    <div class="precio-inner">
+      <div class="divider"></div>
+      <h2>Inversión</h2>
+      <p>Precio especial de portfolio, muy por debajo de mi tarifa habitual de estudio.</p>
+      <div class="precio-card">
+        <div class="precio-row">
+          <div class="precio-item">
+            <span class="precio-label">Por sesión</span>
+            <span class="precio-value">250€</span>
+          </div>
+          <div class="precio-item">
+            <span class="precio-label">Señal de reserva</span>
+            <span class="precio-value secondary">50€</span>
+          </div>
+        </div>
+        <div class="precio-divider"></div>
+        <p class="precio-financiacion"><strong>Pago fraccionado disponible.</strong> Si necesitas dividirlo en dos o tres plazos, no hay problema. Lo hablamos.</p>
+      </div>
+      <div class="condiciones">
+        <p class="condiciones-title">Condiciones de participación</p>
+        <ul class="condiciones-list">
+          <li>Libertad creativa en el diseño. Tú eliges la temática, yo el resto.</li>
+          <li>Sesiones consecutivas según calendario acordado.</li>
+          <li>Venir descansado y sin alcohol ni estupefacientes en las 48h previas.</li>
+          <li>Compromiso con el protocolo de curación que te facilitaré.</li>
+          <li>Señal de 50€ para confirmar la plaza.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAZAS RESERVA -->
+  <div class="plazas-reserva">
+    <p class="plazas-eyebrow">Plazas disponibles</p>
+    <h2 class="plazas-title">Reserva tu plaza</h2>
+    <p class="plazas-sub">Al pulsar una plaza disponible accedes directamente a mi WhatsApp</p>
+
+    <div class="cards-grid">
+      <!-- Plaza 1: ya reservada -->
+      <div class="plaza-card flipped" style="cursor:default;">
+        <div class="card-inner" style="animation:none !important;">
+          <div class="card-front">
+            <span class="card-front-num">1</span>
+            <span class="card-front-label">Plaza</span>
+          </div>
+          <div class="card-back" style="background:#2a2a2a; flex-direction:column; gap:4px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--grey-mid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span style="font-size:0.45rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-dim);">Reservada</span>
+          </div>
+        </div>
+      </div>
+      <!-- Plazas 2-5: disponibles -->
+      <div class="plaza-card" onclick="reservarPlaza(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <span class="card-front-num">2</span>
+            <span class="card-front-label">Plaza</span>
+          </div>
+          <div class="card-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="plaza-card" onclick="reservarPlaza(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <span class="card-front-num">3</span>
+            <span class="card-front-label">Plaza</span>
+          </div>
+          <div class="card-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="plaza-card" onclick="reservarPlaza(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <span class="card-front-num">4</span>
+            <span class="card-front-label">Plaza</span>
+          </div>
+          <div class="card-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="plaza-card" onclick="reservarPlaza(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <span class="card-front-num">5</span>
+            <span class="card-front-label">Plaza</span>
+          </div>
+          <div class="card-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="plazas-hint">1 plaza ya reservada · Quedan 4 disponibles</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2 class="cta-title">¿Tienes alguna duda?</h2>
+    <p class="cta-sub">Cuéntame qué temática te llama y en qué zona lo imaginas. A partir de ahí vemos si encajamos.</p>
+    <a class="btn-whatsapp" href="https://wa.me/34643141373?text=Hola%20Alex%2C%20me%20interesa%20una%20plaza%20de%20portfolio." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Escribirme por WhatsApp
+    </a>
+  </div>
+
+  <footer>
+    <p>@alcam_art — Valencia · Xàtiva</p>
+  </footer>
+
+  <script>
+    function reservarPlaza(card) {
+      card.classList.add('flipped');
+      card.style.cursor = 'default';
+      card.onclick = null;
+      setTimeout(() => {
+        window.open('https://wa.me/34643141373?text=Hola%20Alex%2C%20me%20interesa%20reservar%20una%20plaza%20de%20portfolio.', '_blank');
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
